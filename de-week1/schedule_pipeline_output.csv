@@ -1,0 +1,9 @@
+name,realtime,aimed_arrival_time,expected_arrival_time,aimed_departure_time,expected_departure_time,destination,line_code,line_name,transport_mode,arrival_delay_minutes,departure_delay_minutes
+Kløfta stasjon,True,2026-11-27 13:44:00+01:00,2026-11-27 13:44:00+01:00,2026-11-27 13:44:00+01:00,2026-11-27 13:44:00+01:00,Drammen,R13,Drammen-Oslo S-Dal,rail,0.0,0.0
+Kløfta stasjon,True,2026-11-27 13:41:00+01:00,2026-11-27 13:41:00+01:00,2026-11-27 13:44:00+01:00,2026-11-27 13:44:00+01:00,Dal,R13,Drammen-Oslo S-Dal,rail,0.0,0.0
+Kløfta stasjon,True,2026-11-27 14:14:00+01:00,2026-11-27 14:14:00+01:00,2026-11-27 14:14:00+01:00,2026-11-27 14:14:00+01:00,Drammen,R13,Drammen-Oslo S-Dal,rail,0.0,0.0
+Kløfta stasjon,True,2026-11-27 14:11:00+01:00,2026-11-27 14:11:00+01:00,2026-11-27 14:14:00+01:00,2026-11-27 14:14:00+01:00,Dal,R13,Drammen-Oslo S-Dal,rail,0.0,0.0
+Kløfta stasjon,True,2026-11-27 14:44:00+01:00,2026-11-27 14:44:00+01:00,2026-11-27 14:44:00+01:00,2026-11-27 14:44:00+01:00,Drammen,R13,Drammen-Oslo S-Dal,rail,0.0,0.0
+Kløfta stasjon,True,2026-11-27 14:41:00+01:00,2026-11-27 14:41:00+01:00,2026-11-27 14:44:00+01:00,2026-11-27 14:44:00+01:00,Dal,R13,Drammen-Oslo S-Dal,rail,0.0,0.0
+Kløfta stasjon,True,2026-11-27 15:14:00+01:00,2026-11-27 15:14:00+01:00,2026-11-27 15:14:00+01:00,2026-11-27 15:14:00+01:00,Kongsberg,R13,Drammen-Oslo S-Dal,rail,0.0,0.0
+Kløfta stasjon,True,2026-11-27 15:11:00+01:00,2026-11-27 15:11:00+01:00,2026-11-27 15:14:00+01:00,2026-11-27 15:14:00+01:00,Dal,R13,Drammen-Oslo S-Dal,rail,0.0,0.0
