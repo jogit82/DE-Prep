@@ -1,11 +1,11 @@
 ## Daily Practice (4-week)
 - This is a repo containing exercises to prepare for data engineering online class starting in January 2027.
 - My interests is in marine and wildlife data engineering. Focus on mastering core data engineering fundamentals first (this repo), then familiarize with spatial-temporal data tools and domain-specific portfolio projects (a different repo)
-- Sample data: Entur GraphQL and MET.NO API
+- Sample data: Entur.NO, MET.NO, etc
 
 ### Week 1	JavaScript-to-Python Translation	
 - Write a clean Python script that fetches JSON from a Norwegian API and saves it to a CSV.
-- Data: Entur's GraphQL, MET.NO's API
+- Data: Entur.NO's GraphQL, MET.NO's API
 - Tools used: Python (Packages: Requests, CSV, Pandas)
 ### Week 2	SQL & Relational 
 - Thinking	Solve 15 intermediate SQL challenges (JOINs, GROUP BY, CTEs, and Window Functions).
