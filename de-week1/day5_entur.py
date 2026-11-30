@@ -1,5 +1,6 @@
 # Using the live Entur API for Kløfta stasjon (NSR:StopPlace:59983) or Oslo S (NSR:StopPlace:59872). This combines everything from Week 1: fetching nested GraphQL JSON, safely extracting keys, flattening it into a pandas DataFrame, calculating delay minutes from timestamps, and exporting to CSV.
 
+
 import requests
 
 
@@ -35,6 +36,7 @@ def flatten_schedule_list(jsonData):
                 "transport_mode": transport_mode,
             }
         )
+        print(f"flatten list for destination: {destination}")
     return clean_schedule_list
 
 
@@ -53,11 +55,14 @@ def make_schedule_df(clean_schedule_list):
     df["departure_delay_minutes"] = (
         df["expected_departure_time"] - df["aimed_departure_time"]
     ).dt.total_seconds() / 60
+    print(f"Created schedule DataFrame with {len(df)} rows")
     return df
 
 
 def create_schedule_pipeline_output_csv(schedule_df):
-    schedule_df.to_csv("schedule_pipeline_output.csv", index=False)
+    filename = "schedule_pipeline_output_klofta_3.csv"
+    schedule_df.to_csv(filename, index=False)
+    print(f"Exported schedule DataFrame to {filename}.csv")
 
 
 url = "https://api.entur.io/journey-planner/v3/graphql"
@@ -67,7 +72,7 @@ query = {
         query {
             stopPlace(id: "NSR:StopPlace:553") {
                 name
-                estimatedCalls(timeRange: 7200, numberOfDepartures: 10) {
+                estimatedCalls(timeRange: 14400, numberOfDepartures: 10) {
                     realtime
                     aimedArrivalTime
                     expectedArrivalTime
@@ -102,7 +107,9 @@ if data.status_code == 200:
         f"Unexpected station: {stop_place['name']}"
     )
 
-    # print(f"Data: {json.dumps(jsonData, sort_keys=False, indent=4)}")
+    # print(
+    #     f"Data: {json.dumps(jsonData['data']['stopPlace']['estimatedCalls'], sort_keys=False, indent=4)}"
+    # )
     clean_schedule_list = flatten_schedule_list(jsonData)
     schedule_df = make_schedule_df(clean_schedule_list)
     create_schedule_pipeline_output_csv(schedule_df)
