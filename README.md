@@ -24,16 +24,23 @@
 # Daily tasks
 ### Week 1 - Day 1
 - Setup & Core Syntax: Create a virtual environment and write a basic loop script.
+- pip, venv, looping
 ### Week 1 - Day 2
 - Lists & Dictionaries: Transform a list of JSON-like records using list comprehensions.
+- JSON to Python list
 ### Week 1 - Day 3
 - Safe Dict Access & File I/O: Handle missing JSON keys safely and write rows to a CSV file.
+- .get(), to_csv
 ### Week 1 - Day 4
 - Fetching API and GraphQL Data: Pull live Norwegian weather data from the MET Norway API and Entur GraphQL.
+- [Entur GraphQL (Journey PLanner)](https://developer.entur.no/apis/graphql/journey-planner), [MET.NO API](https://api.met.no/weatherapi/locationforecast/2.0/documentation/)
 ### Week 1 - Day 5
 - Intro to pandas: Load the API response into a pandas DataFrame, filter, and export.
+- pd data frames
 ### Week 2 - Day 1
 - Filtering, Sorting & Aggregations: Complete SQLBolt Lessons 1–6 & group Kløfta departures by train line.
+- [Online SQL practice platform(SQLBolt)](https://sqlbolt.com)
+- duckdb
 
 # Data science and climate change: 
   - Tackling climate change with data science and AI (Published in 2023 by The Alan Turing Institute UK)
