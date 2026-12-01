@@ -1,4 +1,4 @@
-# Using the live Entur API for Kløfta stasjon (NSR:StopPlace:59983) or Oslo S (NSR:StopPlace:59872). This combines everything from Week 1: fetching nested GraphQL JSON, safely extracting keys, flattening it into a pandas DataFrame, calculating delay minutes from timestamps, and exporting to CSV.
+# Using the live Entur API for Kløfta stasjon (NSR:StopPlace:59983 or 553) or Oslo S (NSR:StopPlace:59872 or 337). This combines everything from Week 1: fetching nested GraphQL JSON, safely extracting keys, flattening it into a pandas DataFrame, calculating delay minutes from timestamps, and exporting to CSV.
 
 
 import requests
@@ -60,7 +60,7 @@ def make_schedule_df(clean_schedule_list):
 
 
 def create_schedule_pipeline_output_csv(schedule_df):
-    filename = "schedule_pipeline_output_klofta_3.csv"
+    filename = "schedule_pipeline_output_oslos_1.csv"
     schedule_df.to_csv(filename, index=False)
     print(f"Exported schedule DataFrame to {filename}.csv")
 
@@ -70,7 +70,7 @@ headers = {"ET-Client-Name": "de-prep-student-enturapp"}
 query = {
     "query": """
         query {
-            stopPlace(id: "NSR:StopPlace:553") {
+            stopPlace(id: "NSR:StopPlace:337") {
                 name
                 estimatedCalls(timeRange: 14400, numberOfDepartures: 10) {
                     realtime
@@ -103,9 +103,7 @@ if data.status_code == 200:
     stop_place = jsonData["data"]["stopPlace"]
 
     # Good DE habit: add a sanity check so silent ID mismatches fail fast
-    assert stop_place["name"] == "Kløfta stasjon", (
-        f"Unexpected station: {stop_place['name']}"
-    )
+    assert stop_place["name"] == "Oslo S", f"Unexpected station: {stop_place['name']}"
 
     # print(
     #     f"Data: {json.dumps(jsonData['data']['stopPlace']['estimatedCalls'], sort_keys=False, indent=4)}"

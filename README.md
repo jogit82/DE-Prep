@@ -41,6 +41,11 @@
 - Filtering, Sorting & Aggregations: Complete SQLBolt Lessons 1–6 & group Kløfta departures by train line.
 - [Online SQL practice platform(SQLBolt)](https://sqlbolt.com)
 - duckdb
+### Week 2 - Day 2
+- Relational JOINs (INNER, LEFT, and Self-Joins)
+- IS NULL, aggregate functions - Docs: [MySQL](https://dev.mysql.com/doc/refman/5.6/en/group-by-functions.html), [Postgres](http://www.postgresql.org/docs/9.4/static/functions-aggregate.html), [SQLite](http://www.sqlite.org/lang_aggfunc.html), [Microsoft SQL Server](https://msdn.microsoft.com/en-us/library/ms173454.aspx), order of execution
+### Week 2 - Day 3
+- CTEs (WITH clauses) & CASE WHEN: Refactor nested subqueries into clean CTEs and categorize delay severity.
 
 # Data science and climate change: 
   - Tackling climate change with data science and AI (Published in 2023 by The Alan Turing Institute UK)

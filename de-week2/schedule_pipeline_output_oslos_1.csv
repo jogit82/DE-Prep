@@ -1,0 +1,11 @@
+name,realtime,aimed_arrival_time,expected_arrival_time,aimed_departure_time,expected_departure_time,destination,line_code,line_name,transport_mode,arrival_delay_minutes,departure_delay_minutes
+Kløfta stasjon,True,2026-11-30 14:44:00+01:00,2026-11-30 14:44:00+01:00,2026-11-30 14:44:00+01:00,2026-11-30 14:44:00+01:00,Hakadal,R31,Skøyen-Jaren-Gjøvik,rail,0.0,0.0
+Kløfta stasjon,True,2026-11-30 14:41:00+01:00,2026-11-30 14:40:46+01:00,2026-11-30 14:44:00+01:00,2026-11-30 14:44:00+01:00,Dal,R13,Drammen-Oslo S-Dal,rail,-0.23333333333333334,0.0
+Kløfta stasjon,True,2026-11-30 14:43:00+01:00,2026-11-30 14:42:52+01:00,2026-11-30 14:46:00+01:00,2026-11-30 14:46:00+01:00,Ski,L2,Stabekk-Oslo S-Ski,rail,-0.13333333333333333,0.0
+Kløfta stasjon,True,2026-11-30 14:44:00+01:00,2026-11-30 14:42:23+01:00,2026-11-30 14:47:00+01:00,2026-11-30 14:47:00+01:00,Stabekk,L2,Stabekk-Oslo S-Ski,rail,-1.6166666666666667,0.0
+Kløfta stasjon,False,2026-11-30 14:48:00+01:00,2026-11-30 14:48:00+01:00,2026-11-30 14:48:00+01:00,2026-11-30 14:48:00+01:00,Malmö C,IC,Hamburg Hbf,rail,0.0,0.0
+Kløfta stasjon,True,2026-11-30 14:46:00+01:00,2026-11-30 14:46:24+01:00,2026-11-30 14:49:00+01:00,2026-11-30 14:49:00+01:00,Drammen,R13,Drammen-Oslo S-Dal,rail,0.4,0.0
+Kløfta stasjon,True,2026-11-30 14:50:00+01:00,2026-11-30 14:47:09+01:00,2026-11-30 14:50:00+01:00,2026-11-30 14:50:00+01:00,Oslo Lufthavn,FLY2,FLY2,rail,-2.85,0.0
+Kløfta stasjon,True,2026-11-30 14:49:00+01:00,2026-11-30 14:49:07+01:00,2026-11-30 14:52:00+01:00,2026-11-30 14:52:00+01:00,Moss,R21,Stabekk-Oslo S-Moss,rail,0.11666666666666667,0.0
+Kløfta stasjon,True,2026-11-30 14:51:00+01:00,2026-11-30 14:51:00+01:00,2026-11-30 14:54:00+01:00,2026-11-30 14:54:00+01:00,Eidsvoll,R12,Kongsberg-Oslo S-Eidsvoll,rail,0.0,0.0
+Kløfta stasjon,True,2026-11-30 14:54:00+01:00,2026-11-30 14:54:00+01:00,2026-11-30 14:56:00+01:00,2026-11-30 14:56:00+01:00,Lillestrøm,L1,Spikkestad-Oslo S-Lillestrøm,rail,0.0,0.0
