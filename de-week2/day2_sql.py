@@ -10,7 +10,7 @@ import duckdb
 # insert data found on VY.NO website for the lines in the schedule_pipeline_output_klofta3.csv file. Intentionally missing one or two lines (like RE10 or L13) to test how LEFT JOIN handles NULL values.
 
 (
-    duckdb.sql("""
+    duckdb.sql("""--sql
 CREATE OR REPLACE TABLE line_metadata (
     line VARCHAR,
     operator VARCHAR,
@@ -31,7 +31,7 @@ INSERT INTO line_metadata VALUES
 )
 
 # LEFT JOIN
-query = """
+query = """--sql
 SELECT 
     d.line_code,
     d.destination,

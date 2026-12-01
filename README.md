@@ -46,8 +46,13 @@
 - IS NULL, aggregate functions - Docs: [MySQL](https://dev.mysql.com/doc/refman/5.6/en/group-by-functions.html), [Postgres](http://www.postgresql.org/docs/9.4/static/functions-aggregate.html), [SQLite](http://www.sqlite.org/lang_aggfunc.html), [Microsoft SQL Server](https://msdn.microsoft.com/en-us/library/ms173454.aspx), order of execution
 ### Week 2 - Day 3
 - CTEs (WITH clauses) & CASE WHEN: Refactor nested subqueries into clean CTEs and categorize delay severity.
+- Bonus practice 1: [Leetcode #1193] (https://leetcode.com/problems/monthly-transactions-i/description/?envType=study-plan-v2&envId=top-sql-50)
+- Bonus practice 2: [Leetcode #1934](https://leetcode.com/problems/confirmation-rate/description/?envType=study-plan-v2&envId=top-sql-50)
 
 # Data science and climate change: 
   - Tackling climate change with data science and AI (Published in 2023 by The Alan Turing Institute UK)
     - Link to the [white paper PDF](https://www.turing.ac.uk/sites/default/files/2023-03/turing_asg_whitepaper_climatechange_0.pdf)
     - Link to [The Alan Turing Institute UK] (https://www.turing.ac.uk)
+
+    #tools/packages
+    - pandas, Rainbow CSV, sql-in-python-highlighter, duckdb, requests, python-dotenv
