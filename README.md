@@ -71,7 +71,10 @@
   - Layer 1: Deduplicate raw logs by keeping the LATEST ingested_at per event_id
   - Layer 2: Look back at the previous event for the SAME station_id and charger_id.
   - Layer 3: Calculate how long each Charging or Faulted session lasted (when status switches back to 'Available')
-  - exported to both CSV and Parquet format (with and without DuckDB)
+  - exported to these file formats:
+    - [CSV 1 using DuckDB](de-week2/norwegian_ev_charging_station_reliability_report_using_duckdb.csv)
+    - [Parquet 1 using DuckDB](de-week2/raw_ev_charger_logs.parquet)
+    - [Parquet 2 using pyarrow](de-week2/norwegian_ev_charging_station_reliability_report.parquet)
 
 # Data science and climate change: 
   - Tackling climate change with data science and AI (Published in 2023 by The Alan Turing Institute UK)

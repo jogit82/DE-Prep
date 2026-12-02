@@ -81,7 +81,7 @@ duckdb.sql(query).show()
 # Using to_csv to export data. Caveat: When your dataset grows from 10 rows to 10 million rows, calling .df().to_csv() pulls all 10 million rows into Python RAM via pandas. Using COPY (...) TO streams the data directly from DuckDB's C++ engine to your hard drive in seconds using almost zero memory.
 df = duckdb.sql(query).df()
 df.to_csv(
-    "norwegian_ev_charging_station_reliability_report.csv",
+    "norwegian_ev_charging_station_reliability_report_using_duckdb.csv",
     index=False,
 )
 
@@ -105,7 +105,7 @@ duckdb.sql(export_query)
 # Option 1: using pyarrow
 import pandas as pd
 
-df = pd.read_csv("norwegian_ev_charging_station_reliability_report.csv")
+df = pd.read_csv("norwegian_ev_charging_station_reliability_report_using_duckdb.csv")
 df["started_at"] = pd.to_datetime(df["started_at"])
 df["ended_at"] = pd.to_datetime(df["ended_at"])
 df.to_parquet("norwegian_ev_charging_station_reliability_report.parquet", index=False)
@@ -127,9 +127,9 @@ COPY (
         status,
         event_time
     FROM raw_ev_charger_logs
-) TO 'ev_report.parquet';
+) TO 'raw_ev_charger_logs.parquet';
 """)
 print("\nData types preserved inside Parquet (using DuckDB):")
 duckdb.sql("""--sql
-SELECT * FROM 'ev_report.parquet' LIMIT 5;
+SELECT * FROM 'raw_ev_charger_logs.parquet' LIMIT 5;
 """).show()
