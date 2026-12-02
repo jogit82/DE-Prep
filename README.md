@@ -9,18 +9,18 @@
   - [Read about data science and climate change](#data-science-and-climate-change)
 
 # Weekly summary
-### Week 1	JavaScript-to-Python Translation	
+### Week 1	JavaScript-to-Python Translation	(Completed)
 - Write a clean Python script that fetches JSON from a Norwegian API and saves it to a CSV.
 - Data: Entur.NO's GraphQL, MET.NO's API
 - Tools used: Python (Packages: Requests, CSV, Pandas)
-### Week 2	SQL & Relational Thinking
+### Week 2	SQL & Relational Thinking (Completed)
 - Solve 15 intermediate SQL challenges (JOINs, GROUP BY, CTEs, and Window Functions like LAG and ROW_NUMBER).
 - Deduplicated data and generated performace reports
 - Learn about Parquet file vs CSV and how to save/read them, what is the memory cost?
 - Tools: SQLBolt
-### Week 3	Docker & Command Line Basics	
+### Week 3	Docker & Command Line Basics	(Next)
 - Run a local PostgreSQL database inside a Docker container and connect to it via Python.
-### Week 4	Mini-Pipeline & Setup	
+### Week 4	Mini-Pipeline & Setup	(Not yet started)
 - Combine Weeks 1–3 into one GitHub repo and complete Zoomcamp environment setup.
 
 # Daily tasks
