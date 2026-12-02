@@ -23,36 +23,60 @@
 
 # Daily tasks
 ### Week 1 - Day 1
+- [day1](de-week1/day1.py)
 - Setup & Core Syntax: Create a virtual environment and write a basic loop script.
 - pip, venv, looping
 ### Week 1 - Day 2
+- [day2.py](de-week1/day2.py)
 - Lists & Dictionaries: Transform a list of JSON-like records using list comprehensions.
 - JSON to Python list
 ### Week 1 - Day 3
+- [day3.py](de-week1/day3.py)
 - Safe Dict Access & File I/O: Handle missing JSON keys safely and write rows to a CSV file.
 - .get(), to_csv
 ### Week 1 - Day 4
+- [day4.py](de-week1/day4.py), [day4_2.py](de-week1/day4_2.py), [day4_12h.py](de-week1/day4_12h.py), [day4_entur.py](de-week1/day4_entur.py)
 - Fetching API and GraphQL Data: Pull live Norwegian weather data from the MET Norway API and Entur GraphQL.
 - [Entur GraphQL (Journey PLanner)](https://developer.entur.no/apis/graphql/journey-planner), [MET.NO API](https://api.met.no/weatherapi/locationforecast/2.0/documentation/)
 ### Week 1 - Day 5
+- [day5.py](de-week1/day5.py), [day5_metpd.py](de-week1/day5_metpd.py), [day5_entur.py](de-week1/day5_entur.py)
 - Intro to pandas: Load the API response into a pandas DataFrame, filter, and export.
 - pd data frames
 ### Week 2 - Day 1
+- [day1_sql.py](de-week2/day1_sql.py)
 - Filtering, Sorting & Aggregations: Complete SQLBolt Lessons 1–6 & group Kløfta departures by train line.
 - [Online SQL practice platform(SQLBolt)](https://sqlbolt.com)
 - duckdb
 ### Week 2 - Day 2
+- [day2_sql.py](de-week2/day2_sql.py)
 - Relational JOINs (INNER, LEFT, and Self-Joins)
 - IS NULL, aggregate functions - Docs: [MySQL](https://dev.mysql.com/doc/refman/5.6/en/group-by-functions.html), [Postgres](http://www.postgresql.org/docs/9.4/static/functions-aggregate.html), [SQLite](http://www.sqlite.org/lang_aggfunc.html), [Microsoft SQL Server](https://msdn.microsoft.com/en-us/library/ms173454.aspx), order of execution
 ### Week 2 - Day 3
-- CTEs (WITH clauses) & CASE WHEN: Refactor nested subqueries into clean CTEs and categorize delay severity.
+- [day3_sql.py](de-week2/day3_sql.py), [day3_leetcode1934.py](de-week2/day3_leetcode1934.py), [day3_leetcode1193.py](de-week2/day3_leetcode1193.py)
+- Common dbt concepts: CTEs (WITH clauses) & CASE WHEN: Refactor nested subqueries into clean CTEs and categorize delay severity.
 - Bonus practice 1: [Leetcode #1193] (https://leetcode.com/problems/monthly-transactions-i/description/?envType=study-plan-v2&envId=top-sql-50)
 - Bonus practice 2: [Leetcode #1934](https://leetcode.com/problems/confirmation-rate/description/?envType=study-plan-v2&envId=top-sql-50)
+### Week 2 - Day 4
+- [day4_sql.py](de-week2/day4_sql.py)
+- PARTITION BY (group by) and ORDER BY (sort)
+## Week 2 - Day 5
+- [day5_sql.py](de-week2/day5_sql.py), [day5_bonussql.py](de-week2/day5_bonussql.py)
+- Combined knowledge from day 1 - day 4
+- IRL, like dbt models, I build layered queries where each CTE handles one clear responsibility and produced '__station_name___station_performance_report.csv'
+- On [day5_sql.py](de-week2/day5_sql.py), to generate a Station Performance Report:
+  - Layer 1 (staging_departures): Standardizes column names and data types (TIMESTAMP and 0 defaults).
+  - Layer 2 (enriched_departures): Safely joins external metadata without losing unmapped lines (LEFT JOIN + COALESCE), classifies records (CASE WHEN), and ranks rows within groups (ROW_NUMBER()).
+  - Layer 3 (Final SELECT): Uses WHERE delay_rank = 1—the classic SQL interview pattern for "find the top 1 record per group.". Write to a csv file.
+- On [day5_bonussql.py](de-week2/day5_bonussql.py), to generate a Norwegian EV Charging Station Reliability Report:
+  - Layer 1: Deduplicate raw logs by keeping the LATEST ingested_at per event_id
+  - Layer 2: Look back at the previous event for the SAME station_id and charger_id.
+  - Layer 3: Calculate how long each Charging or Faulted session lasted (when status switches back to 'Available')
+  - exported to both CSV and Parquet format (with and without DuckDB)
 
 # Data science and climate change: 
   - Tackling climate change with data science and AI (Published in 2023 by The Alan Turing Institute UK)
     - Link to the [white paper PDF](https://www.turing.ac.uk/sites/default/files/2023-03/turing_asg_whitepaper_climatechange_0.pdf)
     - Link to [The Alan Turing Institute UK] (https://www.turing.ac.uk)
 
-    #tools/packages
+### Tools/Python packages
     - pandas, Rainbow CSV, sql-in-python-highlighter, duckdb, requests, python-dotenv

@@ -1,0 +1,11 @@
+name,realtime,aimed_arrival_time,expected_arrival_time,aimed_departure_time,expected_departure_time,destination,line_code,line_name,transport_mode,arrival_delay_minutes,departure_delay_minutes
+Oslo S,True,2026-12-02 11:01:00+01:00,2026-12-02 10:59:43+01:00,2026-12-02 11:04:00+01:00,2026-12-02 11:04:00+01:00,Kongsvinger,R14,Asker-Oslo S-Kongsvinger,rail,-1.2833333333333334,0.0
+Oslo S,True,2026-12-02 11:04:00+01:00,2026-12-02 11:04:00+01:00,2026-12-02 11:04:00+01:00,2026-12-02 11:04:00+01:00,Gjøvik,RE30,Oslo S-Gjøvik,rail,0.0,0.0
+Oslo S,True,2026-12-02 10:53:00+01:00,2026-12-02 11:02:05+01:00,2026-12-02 10:56:00+01:00,2026-12-02 11:04:21+01:00,Lillestrøm,L1,Spikkestad-Oslo S-Lillestrøm,rail,9.083333333333334,8.35
+Oslo S,True,2026-12-02 11:04:00+01:00,2026-12-02 11:02:19+01:00,2026-12-02 11:07:00+01:00,2026-12-02 11:07:00+01:00,Stabekk,R21,Stabekk-Oslo S-Moss,rail,-1.6833333333333333,0.0
+Oslo S,True,2026-12-02 11:06:00+01:00,2026-12-02 11:06:00+01:00,2026-12-02 11:09:00+01:00,2026-12-02 11:09:00+01:00,Kongsberg,R12,Kongsberg-Oslo S-Eidsvoll,rail,0.0,0.0
+Oslo S,True,2026-12-02 11:10:00+01:00,2026-12-02 11:10:00+01:00,2026-12-02 11:10:00+01:00,2026-12-02 11:10:00+01:00,Oslo Lufthavn,FLY2,FLY2,rail,0.0,0.0
+Oslo S,True,2026-12-02 11:09:00+01:00,2026-12-02 11:09:00+01:00,2026-12-02 11:11:00+01:00,2026-12-02 11:11:00+01:00,Spikkestad,L1,Spikkestad-Oslo S-Lillestrøm,rail,0.0,0.0
+Oslo S,True,2026-12-02 11:09:00+01:00,2026-12-02 11:10:19+01:00,2026-12-02 11:11:00+01:00,2026-12-02 11:12:19+01:00,Lillestrøm,L1,Spikkestad-Oslo S-Lillestrøm,rail,1.3166666666666667,1.3166666666666667
+Oslo S,True,2026-12-02 11:14:00+01:00,2026-12-02 11:14:00+01:00,2026-12-02 11:14:00+01:00,2026-12-02 11:14:00+01:00,Halden,RE20,Oslo S-Halden-Göteborg (X-Border),rail,0.0,0.0
+Oslo S,True,2026-12-02 11:11:00+01:00,2026-12-02 11:11:14+01:00,2026-12-02 11:14:00+01:00,2026-12-02 11:14:00+01:00,Dal,R13,Drammen-Oslo S-Dal,rail,0.23333333333333334,0.0

@@ -44,7 +44,7 @@ def make_schedule_df(clean_schedule_list):
     import pandas as pd
 
     df = pd.DataFrame(clean_schedule_list)
-    df["name"] = "Kløfta stasjon"  # Add a column for the station name
+    df["name"] = df["name"].fillna("Unknown")  # Add a column for the station name
     df["aimed_arrival_time"] = pd.to_datetime(df["aimed_arrival_time"])
     df["expected_arrival_time"] = pd.to_datetime(df["expected_arrival_time"])
     df["aimed_departure_time"] = pd.to_datetime(df["aimed_departure_time"])
@@ -60,7 +60,7 @@ def make_schedule_df(clean_schedule_list):
 
 
 def create_schedule_pipeline_output_csv(schedule_df):
-    filename = "schedule_pipeline_output_oslos_1.csv"
+    filename = "schedule_pipeline_output_oslos_3.csv"
     schedule_df.to_csv(filename, index=False)
     print(f"Exported schedule DataFrame to {filename}.csv")
 
@@ -72,7 +72,7 @@ query = {
         query {
             stopPlace(id: "NSR:StopPlace:337") {
                 name
-                estimatedCalls(timeRange: 14400, numberOfDepartures: 10) {
+                estimatedCalls(timeRange: 72000, numberOfDepartures: 20) {
                     realtime
                     aimedArrivalTime
                     expectedArrivalTime

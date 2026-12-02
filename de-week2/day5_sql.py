@@ -35,6 +35,7 @@ WITH staging_departures AS (
 -- Layer 2: Enrich with operator metadata and delay status (Intermediate). This safely joins external metadata without losing unmapped lines (LEFT JOIN + COALESCE), classifies records (CASE WHEN), and ranks rows within groups (ROW_NUMBER()). In the output: Notice how R21 (Moss/Stabekk) and RE20 (Halden) were not in operator_lookup, yet the query preserved them and cleanly labeled them 'Other Operator' instead of dropping them.
 enriched_departures AS (
     SELECT 
+        d.station_name,
         d.line,
         -- TODO 1: Use COALESCE to replace missing operator_name with 'Other Operator'
         COALESCE(o.operator_name, 'Other Operator') AS operator_name,
@@ -53,6 +54,7 @@ enriched_departures AS (
 
 -- Layer 3: Final Report — Show ONLY the single most delayed train per line & destination. Uses WHERE delay_rank = 1—the classic SQL interview pattern for "find the top 1 record per group."
 SELECT 
+    station_name,
     operator_name,
     line,
     destination,
@@ -67,3 +69,11 @@ ORDER BY max_delay_mins DESC, line ASC;
 """
 
 duckdb.sql(query).show()
+
+# OPTIONAL TODO 6: Use duckdb.sql(query).df() to return the final report as a Pandas DataFrame (instead of just printing to console). In the output: The DataFrame should have 17 rows and 6 columns, with the same data as the console output.
+# Then export the dataframe to a CSV file named 'station_performance_final_report.csv' using df.to_csv('station_performance_final_report.csv', index=False). In the output: The CSV should have 17 rows and 6 columns, with the same data as the console output.
+df = duckdb.sql(query).df()
+df.to_csv(
+    f"{df['station_name'].iloc[0].lower().replace(' ', '_')}_station_performance_final_report.csv",
+    index=False,
+)

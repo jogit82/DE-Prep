@@ -1,0 +1,10 @@
+event_id,station_id,operator,status,event_time
+E101,NO-KLO-01,Recharge,Available,2026-12-02 08:00:00
+E102,NO-KLO-01,Recharge,Charging,2026-12-02 08:25:00
+E103,NO-KLO-01,Recharge,Available,2026-12-02 09:10:00
+E104,NO-KLO-01,Recharge,Faulted,2026-12-02 08:15:00
+E105,NO-KLO-01,Recharge,Available,2026-12-02 10:00:00
+E201,NO-OSL-02,Mer,Charging,2026-12-02 07:30:00
+E202,NO-OSL-02,Mer,Available,2026-12-02 08:15:00
+E203,NO-OSL-02,Mer,Charging,2026-12-02 09:00:00
+E204,NO-OSL-02,Mer,Available,2026-12-02 09:50:00

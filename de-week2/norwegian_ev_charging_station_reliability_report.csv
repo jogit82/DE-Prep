@@ -1,0 +1,5 @@
+operator,station_id,charger_id,session_type,started_at,ended_at,duration_minutes
+Recharge,NO-KLO-01,C2,Faulted,2026-12-02 08:15:00,2026-12-02 10:00:00,105
+Mer,NO-OSL-02,C1,Charging,2026-12-02 09:00:00,2026-12-02 09:50:00,50
+Mer,NO-OSL-02,C1,Charging,2026-12-02 07:30:00,2026-12-02 08:15:00,45
+Recharge,NO-KLO-01,C1,Charging,2026-12-02 08:25:00,2026-12-02 09:10:00,45

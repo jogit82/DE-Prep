@@ -1,0 +1,18 @@
+station_name,operator_name,line,destination,worst_departure_time,max_delay_mins,status
+Oslo S,Vy,R13,Drammen,2026-12-02 11:19:00,3.42,Delayed
+Oslo S,Vy,R13,Dal,2026-12-02 11:14:00,2.02,Delayed
+Oslo S,Vy,L1,Lillestrøm,2026-12-02 11:11:00,1.4,Delayed
+Oslo S,Vy,L2,Ski,2026-12-02 11:16:00,0.27,Delayed
+Oslo S,Go-Ahead Nordic,F5,Stavanger,2026-12-02 11:25:00,0.0,On Time
+Oslo S,Flytoget,FLY1,Oslo Lufthavn,2026-12-02 11:20:00,0.0,On Time
+Oslo S,Flytoget,FLY2,Oslo Lufthavn,2026-12-02 11:10:00,0.0,On Time
+Oslo S,Vy,L1,Asker,2026-12-02 11:27:00,0.0,On Time
+Oslo S,Vy,L1,Spikkestad,2026-12-02 11:11:00,0.0,On Time
+Oslo S,Vy,L2,Skøyen,2026-12-02 11:31:00,0.0,On Time
+Oslo S,Vy,L2,Stabekk,2026-12-02 11:17:00,0.0,On Time
+Oslo S,Other Operator,R21,Stabekk,2026-12-02 11:37:00,0.0,On Time
+Oslo S,Other Operator,R21,Moss,2026-12-02 11:22:00,0.0,On Time
+Oslo S,Vy,RE10,Lillehammer,2026-12-02 11:34:00,0.0,On Time
+Oslo S,Vy,RE10,Drammen,2026-12-02 11:29:00,0.0,On Time
+Oslo S,Vy,RE11,Eidsvoll,2026-12-02 11:24:00,0.0,On Time
+Oslo S,Other Operator,RE20,Halden,2026-12-02 11:14:00,0.0,On Time
