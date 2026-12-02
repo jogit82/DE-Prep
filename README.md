@@ -14,7 +14,7 @@
 - Data: Entur.NO's GraphQL, MET.NO's API
 - Tools used: Python (Packages: Requests, CSV, Pandas)
 ### Week 2	SQL & Relational Thinking
-- Solve 15 intermediate SQL challenges (JOINs, GROUP BY, CTEs, and Window Functions).
+- Solve 15 intermediate SQL challenges (JOINs, GROUP BY, CTEs, and Window Functions like LAG and ROW_NUMBER). Learn about Parquet file vs CSV and how to save/read them, what is the memory cost?
 - Tools: SQLBolt
 ### Week 3	Docker & Command Line Basics	
 - Run a local PostgreSQL database inside a Docker container and connect to it via Python.
