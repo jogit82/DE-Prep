@@ -18,8 +18,9 @@
 - Deduplicated data and generated performace reports
 - Learn about Parquet file vs CSV and how to save/read them, what is the memory cost?
 - Tools: SQLBolt
-### Week 3	Docker & Command Line Basics	(Next)
+### Week 3	Docker & Command Line Basics	(In progress)
 - Run a local PostgreSQL database inside a Docker container and connect to it via Python.
+- Revision on how to call Entur API for fresh data, convert to Parquet
 ### Week 4	Mini-Pipeline & Setup	(Not yet started)
 - Combine Weeks 1–3 into one GitHub repo and complete Zoomcamp environment setup.
 
@@ -61,7 +62,7 @@
 ### Week 2 - Day 4
 - [day4_sql.py](de-week2/day4_sql.py)
 - PARTITION BY (group by) and ORDER BY (sort)
-## Week 2 - Day 5
+### Week 2 - Day 5
 - [day5_sql.py](de-week2/day5_sql.py), [day5_bonussql.py](de-week2/day5_bonussql.py)
 - Combined knowledge from day 1 - day 4
 - IRL, like dbt models, I build layered queries where each CTE handles one clear responsibility and produced '__station_name___station_performance_report.csv'
@@ -77,6 +78,27 @@
     - [CSV 1 using DuckDB](de-week2/norwegian_ev_charging_station_reliability_report_using_duckdb.csv)
     - [Parquet 1 using DuckDB](de-week2/raw_ev_charger_logs.parquet)
     - [Parquet 2 using pyarrow](de-week2/norwegian_ev_charging_station_reliability_report.parquet)
+### Week 3 - Day 1
+- Revision on API calls and save in Parquet format
+- Install Docker Desktop, learn basic terminal flags, and run a test container.
+### Week 3 - Day 2
+- Start a PostgreSQL container with a persistent volume and connect via terminal.
+- Run PostgreSQL 16 in detached background mode (-d)
+- ```bash docker run -d \
+  --name norway-postgres \
+  -e POSTGRES_USER=root \
+  -e POSTGRES_PASSWORD=root \
+  -e POSTGRES_DB=transit_db \
+  -v $(pwd)/postgres_data:/var/lib/postgresql/data \
+  -p 5432:5432 \
+  postgres:16
+  ```
+### Week 3 - Day 3 
+- Write a Python script using sqlalchemy to load your .parquet file into Postgres.
+### Week 3 - Day 4
+- Define Postgres + pgAdmin (visual SQL GUI) in one docker-compose.yaml file.
+### Week 3 - Day 5 
+- Write a Dockerfile so your Entur ingestion script runs inside Docker too.
 
 # Data science and climate change: 
   - Tackling climate change with data science and AI (Published in 2023 by The Alan Turing Institute UK)
