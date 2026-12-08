@@ -84,7 +84,8 @@
 ### Week 3 - Day 2
 - Start a PostgreSQL container with a persistent volume and connect via terminal.
 - Run PostgreSQL 16 in detached background mode (-d)
-- ```bash docker run -d \
+- ```bash 
+docker run -d \
   --name norway-postgres \
   -e POSTGRES_USER=root \
   -e POSTGRES_PASSWORD=root \
@@ -93,6 +94,10 @@
   -p 5432:5432 \
   postgres:16
   ```
+- Verify it is running with docker ps, then connect directly to the database shell inside the container:
+- ```bash 
+docker exec -it norway-postgres psql -U root -d transit_db
+```
 ### Week 3 - Day 3 
 - Write a Python script using sqlalchemy to load your .parquet file into Postgres.
 ### Week 3 - Day 4
