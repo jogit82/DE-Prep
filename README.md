@@ -108,9 +108,12 @@ docker exec -it norway-postgres psql -U root -d transit_db
 - Write a Dockerfile so your Entur ingestion script runs inside Docker too.
 
 # Data science and climate change: 
-  - Tackling climate change with data science and AI (Published in 2023 by The Alan Turing Institute UK)
-    - Link to the [white paper PDF](https://www.turing.ac.uk/sites/default/files/2023-03/turing_asg_whitepaper_climatechange_0.pdf)
-    - Link to [The Alan Turing Institute UK] (https://www.turing.ac.uk)
+- Tackling climate change with data science and AI (Published in 2023 by The Alan Turing Institute UK)
+  - Link to the [white paper PDF](https://www.turing.ac.uk/sites/default/files/2023-03/turing_asg_whitepaper_climatechange_0.pdf)
+  - Link to [The Alan Turing Institute UK] (https://www.turing.ac.uk)
+- I came across an online publication site called "ProPublica". Their mission was stated as:
+“To expose abuses of power and betrayals of the public trust by government, business, and other institutions, using the moral force of investigative journalism to spur reform through the sustained spotlighting of wrongdoing.”
+  - To be honest, I was probably targeted by the algolrithm. The article that was presented to me by this site was about PFOS and PFAS (They fall under "Forever Chemicals" that will stay in the organism's body, forever). The article is about a whistleblower at 3M in the 90s (3M invented PFOS), she was tasked to find out if humans are affected by PFOS. The results were shocking (YES, PFOS is indeed in our blood) but she was not able to proceed with the kind of impact that could change the outcome. She was interviewed extensively in this article, together with her boss who had to take an early 'retirement' when she told him the results. 3M had already done this check in the 70s but kept it a secret because they want to proceed to produce this chemical. PFOS was and is still used to so many things in our daily life. One funny fact is that when they tested blood samples from a group of indegenious people living deep in the rural with no contact with the modern world, their blood does not contain PFOS. That was the sample she was looking for the whole time, as a controlled baseline of the study. The site contains an audio recording of the interview, it is 46 minutes long. Link to the [article with audio recording] (https://www.propublica.org/article/3m-forever-chemicals-pfas-pfos-inside-story)
 
 ### Tools/Python packages
     - pandas, Rainbow CSV, sql-in-python-highlighter, duckdb, requests, python-dotenv
