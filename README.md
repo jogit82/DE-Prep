@@ -23,7 +23,7 @@
 ### Week 3	Docker & Command Line Basics	(In progress)
 - Load Parquet files in Week 2 to the PostgreSQL db
 - Run a local PostgreSQL database inside a Docker container and connect to it via Python.
-- Revision on how to call Entur API for fresh data, convert to Parquet
+- Write a Dockerfile so the Entur ingestion script runs inside Docker too.
 ### Week 4	Mini-Pipeline & Setup	(Not yet started)
 - Combine Weeks 1–3 into one GitHub repo and complete Zoomcamp environment setup.
 
@@ -116,7 +116,7 @@ docker run -d \
   3. Using staging tables - load parquet file in a temp table, then INSERT, but explicitly maps columns, handles defaults (COALESCE(mode, 'unknown')), and prevents duplicate rows.
   4. Future: We will practice using dlt (data load tool)  for automatic schema evolution
 ### Week 3 - Day 4
-- Define PostgreSQL (pgdatabase) + pgAdmin (visual SQL GUI) in one docker-compose.yaml file. A docker-compose.yaml file defines your infrastructure as code. 
+- Define PostgreSQL (pgdatabase) + pgAdmin (visual SQL GUI) in one [docker-compose.yaml](de-week3/docker-compose.yaml) file. A docker-compose.yaml file defines your infrastructure as code. 
 - In this docker-compose, we are defining that both containers automatically join the same virtual network, meaning pgAdmin can talk to PostgreSQL directly by its service name (pgdatabase).
 - Steps:
   1. Clean up de-week3 folder: 
