@@ -60,7 +60,7 @@ def make_schedule_df(clean_schedule_list):
 
 
 def create_schedule_pipeline_output_csv(schedule_df):
-    filename = "schedule_pipeline_output_oslos_3.csv"
+    filename = "schedule_pipeline_output_oslos_4.csv"
     schedule_df.to_csv(filename, index=False)
     print(f"Exported schedule DataFrame to {filename}.csv")
 

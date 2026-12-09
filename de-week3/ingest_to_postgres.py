@@ -2,7 +2,10 @@ import pandas as pd
 from sqlalchemy import create_engine
 
 # 1. Read the Parquet file (data types are already preserved!)
-df = pd.read_parquet("./de-week3/oslo_departures_fresh.parquet")
+df = pd.read_parquet("./de-week2/oslo_departures_4.parquet")
+# oslo_departures_3.parquet is from schedule_pipeline_output_oslos_3.csv
+# oslo_departures_4.parquet is from schedule_pipeline_output_oslos_4.csv
+# oslo_departures_fresh.parquet is from fresh API call in day5_entur_fresh_data_to_parquet.py
 
 # 2. Create connection engine: postgresql://user:password@host:port/database
 engine = create_engine("postgresql://root:root@localhost:5432/transit_db")

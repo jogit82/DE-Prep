@@ -13,12 +13,15 @@
 - Write a clean Python script that fetches JSON from a Norwegian API and saves it to a CSV.
 - Data: Entur.NO's GraphQL, MET.NO's API
 - Tools used: Python (Packages: Requests, CSV, Pandas)
+- Week 1 created CSV files ('schedule_pipeline_output_[station name + sequence].csv').
 ### Week 2	SQL & Relational Thinking (Completed)
+- Created Parquet files from Week 1's CSV files.
 - Solve 15 intermediate SQL challenges (JOINs, GROUP BY, CTEs, and Window Functions like LAG and ROW_NUMBER).
 - Deduplicated data and generated performace reports
 - Learn about Parquet file vs CSV and how to save/read them, what is the memory cost?
 - Tools: SQLBolt
 ### Week 3	Docker & Command Line Basics	(In progress)
+- Load Parquet files in Week 2 to the PostgreSQL db
 - Run a local PostgreSQL database inside a Docker container and connect to it via Python.
 - Revision on how to call Entur API for fresh data, convert to Parquet
 ### Week 4	Mini-Pipeline & Setup	(Not yet started)
@@ -101,6 +104,7 @@ docker run -d \
 - Run \dt (lists tables—currently empty) and \q to quit.
 
 ### Week 3 - Day 3 
+- [ingest_to_postgres.py](de-week3/ingest_to_postgres.py)
 - Write a Python script using sqlalchemy to load a .parquet file into Postgres.
 - Apparently sqlalchemy (as of 2.1.10) uses psycopg (this is V3) instead of psycopg2. Install v3:
 - ```bash
@@ -112,7 +116,73 @@ docker run -d \
   3. Using staging tables - load parquet file in a temp table, then INSERT, but explicitly maps columns, handles defaults (COALESCE(mode, 'unknown')), and prevents duplicate rows.
   4. Future: We will practice using dlt (data load tool)  for automatic schema evolution
 ### Week 3 - Day 4
-- Define Postgres + pgAdmin (visual SQL GUI) in one docker-compose.yaml file.
+- Define PostgreSQL (pgdatabase) + pgAdmin (visual SQL GUI) in one docker-compose.yaml file. A docker-compose.yaml file defines your infrastructure as code. 
+- In this docker-compose, we are defining that both containers automatically join the same virtual network, meaning pgAdmin can talk to PostgreSQL directly by its service name (pgdatabase).
+- Steps:
+  1. Clean up de-week3 folder: 
+  ```bash
+  docker stop norway-postgres && docker rm norway-postgres   
+  ```
+    - ps -a afterward should return an empty list
+  2. Create docker-compose.yaml:
+  ```bash
+  services:
+  pgdatabase:
+    image: postgres:16
+    environment:
+      - POSTGRES_USER=root
+      - POSTGRES_PASSWORD=root
+      - POSTGRES_DB=transit_db
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=root
+    ports:
+      - "8080:80"
+    depends_on:
+      - pgdatabase
+  ```
+  3. Start the stack:
+  ```bash
+  docker compose up -d
+  ```
+    - Output: 
+      - Image dpage/pgadmin4: Pulled 
+      - Network de-week3_default: Created
+      - Container de-week3-pgdatabase-1: Started
+      - Container de-week3-pgadmin-1: Started
+  4. Verify both containers are running:
+  ```bash
+  docker ps
+  ```
+  5. Start using pgAdmin to manipulate Norway Transit DB.
+    - Open pgAdmin: go to web browser, type in [http://localhost:8080](http://localhost:8080)
+      1. Log in - Email: admin@admin.com, Password: root
+      2. Register a Database Server:
+        - In the left sidebar, right-click Servers -> Register -> Server...
+        - General tab -> Name: Norway Transit DB
+        - Connection tab -> Host name/address: pgdatabase (Remember: use pgdatabase so pgAdmin connects over the Docker virtual network, not localhost)
+        - Port: 5432
+        - Maintenance database: transit_db
+        - Username: root
+        - Password: root (check Save password)
+        - Click Save.
+      3. Query Your Table:
+        - Expand Norway Transit DB -> Databases -> transit_db -> Schemas -> public -> Tables.
+        - Right-click oslo_departures -> Query Tool, and run:
+        ```bash
+        SELECT line_code, COUNT(*) AS total_rows
+        FROM oslo_departures
+        GROUP BY line_code
+        ORDER BY total_rows DESC;
+        ```
+        pgAdmin connect to pgdatabase and display the oslo_departures table
 ### Week 3 - Day 5 
 - Write a Dockerfile so the Entur ingestion script runs inside Docker too.
 
