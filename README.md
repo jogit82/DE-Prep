@@ -1,5 +1,5 @@
 # Summary
- My interests is in marine and wildlife data engineering. Focus on mastering core data engineering fundamentals first (this repo), then familiarize with spatial-temporal data tools and domain-specific portfolio projects (a different repo)
+ My interests is in environmental pollution, marine and wildlife data engineering. Focus on mastering core data engineering fundamentals first (this repo), then familiarize with spatial-temporal data tools and domain-specific portfolio projects (a different repo)
 - Contents:
   - Exercises to prepare for data engineering online class starting in January 2027.
   - Sharing some reads about climate change
@@ -96,16 +96,25 @@ docker run -d \
   ```
 - Verify it is running with docker ps, then connect directly to the database shell inside the container:
 ```bash 
-docker exec -it norway-postgres psql -U root -d transit_db
-```
+  docker exec -it norway-postgres psql -U root -d transit_db
+  ```
 - Run \dt (lists tables—currently empty) and \q to quit.
 
 ### Week 3 - Day 3 
-- Write a Python script using sqlalchemy to load your .parquet file into Postgres.
+- Write a Python script using sqlalchemy to load a .parquet file into Postgres.
+- Apparently sqlalchemy (as of 2.1.10) uses psycopg (this is V3) instead of psycopg2. Install v3:
+- ```bash
+  pip install "psycopg[binary]" sqlalchemy
+  ```
+- Notes about the challenges of schema evolution: 
+  1. SQL ALTER TABLE - this is not recommended in production pipelines as it can lead to schema drift and downstream failures.
+  2. Explicitly enforce the target schema contract (In mature data warehouses (like Snowflake or BigQuery) where downstream dashboards or dbt models expect a strict, unchanging schema, ingestion scripts filter the incoming DataFrame to only approved columns before inserting).
+  3. Using staging tables - load parquet file in a temp table, then INSERT, but explicitly maps columns, handles defaults (COALESCE(mode, 'unknown')), and prevents duplicate rows.
+  4. Future: We will practice using dlt (data load tool)  for automatic schema evolution
 ### Week 3 - Day 4
 - Define Postgres + pgAdmin (visual SQL GUI) in one docker-compose.yaml file.
 ### Week 3 - Day 5 
-- Write a Dockerfile so your Entur ingestion script runs inside Docker too.
+- Write a Dockerfile so the Entur ingestion script runs inside Docker too.
 
 # Data science and climate change: 
 - Tackling climate change with data science and AI (Published in 2023 by The Alan Turing Institute UK)
@@ -116,4 +125,4 @@ docker exec -it norway-postgres psql -U root -d transit_db
   - To be honest, I was probably targeted by the algolrithm. The article that was presented to me by this site was about PFOS and PFAS (They fall under "Forever Chemicals" that will stay in the organism's body, forever). The article is about a whistleblower at 3M in the 90s (3M invented PFOS), she was tasked to find out if humans are affected by PFOS. The results were shocking (YES, PFOS is indeed in our blood) but she was not able to proceed with the kind of impact that could change the outcome. She was interviewed extensively in this article, together with her boss who had to take an early 'retirement' when she told him the results. 3M had already done this check in the 70s but kept it a secret because they want to proceed to produce this chemical. PFOS was and is still used to so many things in our daily life. One funny fact is that when they tested blood samples from a group of indegenious people living deep in the rural with no contact with the modern world, their blood does not contain PFOS. That was the sample she was looking for the whole time, as a controlled baseline of the study. The site contains an audio recording of the interview, it is 46 minutes long. Link to the [article with audio recording] (https://www.propublica.org/article/3m-forever-chemicals-pfas-pfos-inside-story)
 
 ### Tools/Python packages
-    - pandas, Rainbow CSV, sql-in-python-highlighter, duckdb, requests, python-dotenv
+- pandas, Rainbow CSV, sql-in-python-highlighter, duckdb, requests, python-dotenv, sqlalchemy, psycopg2-binary
