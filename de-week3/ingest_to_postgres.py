@@ -1,14 +1,21 @@
+import os
+
 import pandas as pd
 from sqlalchemy import create_engine
 
+# Read configuration from environment variables (with defaults)
+write_mode = os.getenv("WRITE_MODE", "replace").strip("'\"").strip().lower()
+file_path = os.getenv("FILE_PATH", "oslo_departures_3.parquet")
+df = pd.read_parquet(file_path)
+
 # 1. Read the Parquet file (data types are already preserved!)
-df = pd.read_parquet("./de-week2/oslo_departures_4.parquet")
+df = pd.read_parquet(file_path)
 # oslo_departures_3.parquet is from schedule_pipeline_output_oslos_3.csv
 # oslo_departures_4.parquet is from schedule_pipeline_output_oslos_4.csv
 # oslo_departures_fresh.parquet is from fresh API call in day5_entur_fresh_data_to_parquet.py
 
 # 2. Create connection engine: postgresql://user:password@host:port/database
-engine = create_engine("postgresql://root:root@localhost:5432/transit_db")
+engine = create_engine("postgresql://root:root@pgdatabase:5432/transit_db")
 
 # 3. Create table and insert all rows (if_exists='replace' overwrites safely).
 # df.to_sql(name="oslo_departures", con=engine, if_exists="replace", index=False)
@@ -29,9 +36,11 @@ expected_cols = [
     "departure_delay_minutes",
 ]
 df_clean = df.reindex(columns=expected_cols)
-df_clean.to_sql(name="oslo_departures", con=engine, if_exists="append", index=False)
+df_clean.to_sql(name="oslo_departures", con=engine, if_exists=write_mode, index=False)
 
-print(f"Successfully appended {len(df)} rows into PostgreSQL!")
+print(
+    f"Successfully {write_mode} {len(df)} rows from file {file_path} in PostgreSQL from inside Docker!"
+)
 
 # SCENARIO 3:
 # Production Alternative: Staging Tables + MERGE / UPSERT
