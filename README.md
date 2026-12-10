@@ -188,18 +188,18 @@ docker run -d \
   - Defined a portable Linux environment (FROM python:3.11-slim), installed dependencies (pandas, pyarrow, sqlalchemy, psycopg[binary]), bundled your script and .parquet files into /app, and set ENTRYPOINT so the container runs the ingestion script automatically on startup.
 2. Container-to-Container Networking: 
   - Connected my temporary worker container (oslo-ingest:v3) to my running PostgreSQL service (pgdatabase) across Docker's private bridge network (--network=de-week3_default), using Docker's internal DNS (pgdatabase) instead of localhost.
-- Runtime Parameterization (os.getenv + -e):
+3. Runtime Parameterization (os.getenv + -e):
   - Instead of hardcoding one file or write behavior, I used environment variables (FILE_PATH and WRITE_MODE) to reuse the exact same image to load and append two separate days of Oslo S departures (40 total rows) into PostgreSQL.
-3. Image Versioning & Layer Caching: 
+4. Image Versioning & Layer Caching: 
   - I learned how Docker caches unchanged base layers across builds (v1 → v2 → v3) and how docker image prune cleans up untagged <none> images without touching named tags or database volumes.
-4. Key clarifications and look-ups:
+5. Key clarifications and look-ups:
   - Database Data Survives Image Rebuilds: Your PostgreSQL rows live in a separate container (pgdatabase) backed by a persistent local volume (./postgres_data). Rebuilding or deleting your Python worker image never wipes your database tables.
   - docker run Flag Order Matters: Environment flags (-e KEY=VALUE) must always be placed before the image name (oslo-ingest:v3). Any flags placed after the image name are ignored by Docker's engine and passed to the container's ENTRYPOINT instead.
-  - In real-life production situations 
-    - Never Bake Data Files into Docker Images: In class exercises, COPY *.parquet . is convenient, but in production, code and data stay strictly separated. Production containers read data dynamically at runtime via mounted volumes (-v), live REST/GraphQL API calls, or cloud object storage (gs://... / s3://...) so you never rebuild a Docker image just to ingest new data.
-    - Never Hardcode Credentials in Code or Dockerfiles: Hardcoding root:root inside ingest_to_postgres.py risks leaking passwords when pushing to GitHub. In production, the entire connection string (DB_URL) is injected securely at runtime via environment variables or a secrets manager.
-    - Track Data Lineage (source_file / ingested_at): When appending multiple batches into a single table, production scripts tag each row with metadata (such as df["source_file"] = file_path and an ingestion timestamp) so engineers can audit where rows came from or cleanly delete and reload a single corrupted batch without wiping the table.
-    - Guard Against Schema Drift: Because pandas.to_sql(..., if_exists="append") fails if an upstream API adds a new column (like mode), production pipelines either enforce a strict column contract (.reindex(columns=expected_cols)), use schema-evolving ingestion tools like dlt (data load tool), or load into a raw staging table before running SQL transformations.
+6. In real-life production situations 
+  - Never Bake Data Files into Docker Images: In class exercises, COPY *.parquet . is convenient, but in production, code and data stay strictly separated. Production containers read data dynamically at runtime via mounted volumes (-v), live REST/GraphQL API calls, or cloud object storage (gs://... / s3://...) so you never rebuild a Docker image just to ingest new data.
+  - Never Hardcode Credentials in Code or Dockerfiles: Hardcoding root:root inside ingest_to_postgres.py risks leaking passwords when pushing to GitHub. In production, the entire connection string (DB_URL) is injected securely at runtime via environment variables or a secrets manager.
+  - Track Data Lineage (source_file / ingested_at): When appending multiple batches into a single table, production scripts tag each row with metadata (such as df["source_file"] = file_path and an ingestion timestamp) so engineers can audit where rows came from or cleanly delete and reload a single corrupted batch without wiping the table.
+  - Guard Against Schema Drift: Because pandas.to_sql(..., if_exists="append") fails if an upstream API adds a new column (like mode), production pipelines either enforce a strict column contract (.reindex(columns=expected_cols)), use schema-evolving ingestion tools like dlt (data load tool), or load into a raw staging table before running SQL transformations.
 
 # Data science and climate change: 
 - Tackling climate change with data science and AI (Published in 2023 by The Alan Turing Institute UK)
