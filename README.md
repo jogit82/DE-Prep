@@ -214,6 +214,9 @@ docker run -d \
     - Atomic load(): Archived typed Parquet snapshots (Path(...).parent.mkdir(...)), wrapped PostgreSQL inserts inside atomic transactions (with engine.begin() as conn:), enabled pool_pre_ping=True, and used multi-row batching (method="multi", chunksize=1000) with structured logging.
     - Modular Execution & GUI Inspection: Wrapped execution logic inside if \_\_name\_\_ == "\_\_main\_\_": (so functions can be imported safely for unit tests) and verified multi-batch ingestion in pgAdmin (http://localhost:8080).
 ### Week 4 - Day 3:
+Transit Data Pipeline
+1. Optimized Deduplication: Replaced the ROW_NUMBER() CTE in vw_clean_departures with PostgreSQL's faster DISTINCT ON (departure_key) while preserving the last_updated_at column alias.
+2. Verified Data Quality: Ran quality_checks.py against the updated view, confirming all 44 deduplicated records pass row count, uniqueness, and non-null checks.
 
 # Data science and climate change: 
 - Tackling climate change with data science and AI (Published in 2023 by The Alan Turing Institute UK)
