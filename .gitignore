@@ -1,0 +1,22 @@
+# Python virtual environments & cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local database storage (NEVER commit Postgres binary files!)
+postgres_data/
+**/postgres_data/
+
+# Environment variables & secrets
+.env
+
+# Temporary data outputs (optional: keep or ignore large CSV/Parquet files)
+*.csv
+*.parquet
+*.duckdb
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/

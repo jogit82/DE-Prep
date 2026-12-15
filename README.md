@@ -20,12 +20,14 @@
 - Deduplicated data and generated performace reports
 - Learn about Parquet file vs CSV and how to save/read them, what is the memory cost?
 - Tools: SQLBolt
-### Week 3	Docker & Command Line Basics	(In progress)
+### Week 3	Docker & Command Line Basics	(Completed)
 - Load Parquet files in Week 2 to the PostgreSQL db
 - Run a local PostgreSQL database inside a Docker container and connect to it via Python.
 - Write a Dockerfile so the Entur ingestion script runs inside Docker too.
-### Week 4	Mini-Pipeline & Setup	(Not yet started)
-- Combine Weeks 1–3 into one GitHub repo and complete Zoomcamp environment setup.
+### Week 4	Mini-Pipeline & Setup	(In progress)
+- Combine Weeks 1–3 into one GitHub repo and complete environment setup.
+  - End-to-end Extract -> Transform -> Load (ETL) pipeline
+  - ELT transformations and Data Quality Engineering inside PostgreSQL.
 
 # Daily tasks
 ### Week 1 - Day 1
@@ -200,6 +202,18 @@ docker run -d \
   - Never Hardcode Credentials in Code or Dockerfiles: Hardcoding root:root inside ingest_to_postgres.py risks leaking passwords when pushing to GitHub. In production, the entire connection string (DB_URL) is injected securely at runtime via environment variables or a secrets manager.
   - Track Data Lineage (source_file / ingested_at): When appending multiple batches into a single table, production scripts tag each row with metadata (such as df["source_file"] = file_path and an ingestion timestamp) so engineers can audit where rows came from or cleanly delete and reload a single corrupted batch without wiping the table.
   - Guard Against Schema Drift: Because pandas.to_sql(..., if_exists="append") fails if an upstream API adds a new column (like mode), production pipelines either enforce a strict column contract (.reindex(columns=expected_cols)), use schema-evolving ingestion tools like dlt (data load tool), or load into a raw staging table before running SQL transformations.
+### Week 4 - Day 1+2:
+1. Day 1: Git stuff (.gitignore file)
+2. Day 2 - End-to-end Extract -> Transform -> Load (ETL) pipeline:
+  1. Production-Ready End-to-End ETL Pipeline (etl_pipeline.py)
+    - Hardened extract(): Connected to https://entur.io for Oslo S rail platforms (NSR:StopPlace:337), pairing response.raise_for_status() (for HTTP 4xx/5xx failures) with explicit JSON payload checks (if "errors" in payload: and safe .get() traversal) so GraphQL errors fail fast and clearly.
+    - Defensive transform():
+	    - Used or {} chaining to survive literal null fields in nested JSON responses.
+      - Cast timestamps to UTC with pd.to_datetime(..., utc=True, errors="coerce") so malformed dates become NaT and get filtered out rather than crashing the batch.
+      - Generated a deterministic departure_key (stop_id + line_code + aimed_departure_time) plus an ingested_at timestamp to make downstream SQL deduplication idempotent.
+    - Atomic load(): Archived typed Parquet snapshots (Path(...).parent.mkdir(...)), wrapped PostgreSQL inserts inside atomic transactions (with engine.begin() as conn:), enabled pool_pre_ping=True, and used multi-row batching (method="multi", chunksize=1000) with structured logging.
+    - Modular Execution & GUI Inspection: Wrapped execution logic inside if \_\_name\_\_ == "\_\_main\_\_": (so functions can be imported safely for unit tests) and verified multi-batch ingestion in pgAdmin (http://localhost:8080).
+### Week 4 - Day 3:
 
 # Data science and climate change: 
 - Tackling climate change with data science and AI (Published in 2023 by The Alan Turing Institute UK)
