@@ -24,6 +24,7 @@ flowchart LR
     E --> F{Post-Load SQL<br/>Quality Gate}
     F -->|All Checks Pass| G([Pipeline Success])
     F -->|Assertion Fails| H([Halt & Raise Error])
+```
 
 # Data science and climate change: 
  My interests is in environmental pollution, marine and wildlife data engineering. Focus on mastering core data engineering fundamentals first (this repo), then familiarize with spatial-temporal data tools and domain-specific portfolio projects (a different repo)
