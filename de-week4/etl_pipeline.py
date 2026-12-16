@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 import requests
+from quality_checks import run_quality_checks
 from sqlalchemy import create_engine
 
 ENTUR_URL = "https://api.entur.io/journey-planner/v3/graphql"
@@ -177,7 +178,7 @@ if __name__ == "__main__":
     # 2. Build a timestamped archive path inside a data/ subfolder
     stamp = datetime.now(UTC).strftime("%Y%m%d_%H%M%S")
     parquet_file = f"data/departures_{stamp}.parquet"
-    # 3. Execute Extract -> Transform -> Load pipeline
+    # 3. Execute Extract -> Transform -> Load -> Validate pipeline
     logger.info("Starting Entur ETL pipeline for stop_id=%s", stop_id)
     try:
         raw_data = extract(stop_id=stop_id)
@@ -185,6 +186,7 @@ if __name__ == "__main__":
         rows_loaded = load(
             df=clean_df, table_name=table_name, db_url=db_url, parquet_path=parquet_file
         )
+        run_quality_checks(db_url=db_url)
         logger.info("Pipeline finished successfully (%d rows loaded).", rows_loaded)
     except Exception as exc:
         logger.exception("Pipeline failed: %s", exc)
