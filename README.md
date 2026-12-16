@@ -40,6 +40,9 @@ Week 4: Automated Testing, SQL Quality Gates & CI
 - Unit & Mock Testing (pytest): Built unit tests for Pandas transformation edge cases (test_transform.py) and mocked SQLAlchemy database connections (test_quality_checks.py) to verify quality gate failure paths without requiring a live database.
 - Continuous Integration (GitHub Actions): Configured .github/workflows/ci.yml to automatically install pinned dependencies from de-week4/requirements.txt and execute the pytest suite on every push and pull request to main.
 
+## Repository Structure
+
+```text
 DE_Prep/
 ├── .github/
 │   └── workflows/
@@ -60,7 +63,6 @@ DE_Prep/
 
 ## Getting Started
 
-
 1. Prerequisites
 
   - Python 3.12+
@@ -76,6 +78,7 @@ pip install -r de-week4/requirements.txt
 ```
 
 3. Configuration
+
 The pipeline reads runtime configuration from environment variables with safe local defaults:
 
 | Variable | Default | Description |
