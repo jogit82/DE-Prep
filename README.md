@@ -76,7 +76,6 @@ pip install -r de-week4/requirements.txt
 ```
 
 3. Configuration
-
 The pipeline reads runtime configuration from environment variables with safe local defaults:
 
 | Variable | Default | Description |
@@ -88,6 +87,7 @@ The pipeline reads runtime configuration from environment variables with safe lo
 | `POSTGRES_HOST` | `localhost` | Database host |
 | `POSTGRES_PORT` | `5432` | Database port |
 | `POSTGRES_DB` | `transit_db` | Target database name |
+
 
 
 4. Running Tests & Pipeline
@@ -102,12 +102,13 @@ cd de-week4
 python etl_pipeline.py
 ```
 
-Completed Milestones
+## Completed Milestones
 
-• [x] Week 1: Entur GraphQL API ingestion & local data exploration
-• [x] Week 2: Pandas data cleaning, delay calculations & Parquet archiving
-• [x] Week 3: PostgreSQL persistence & analytical SQL views (vw_clean_departures)
-• [x] Week 4: Automated pytest suite, post-load SQL quality gates & GitHub Actions CI
+- [x] **Week 1:** Entur GraphQL API ingestion & local data exploration
+- [x] **Week 2:** Pandas data cleaning, delay calculations & Parquet archiving
+- [x] **Week 3:** PostgreSQL persistence & analytical SQL views (`vw_clean_departures`)
+- [x] **Week 4:** Automated `pytest` suite, post-load SQL quality gates & GitHub Actions CI
+
 
 # Summary
  My interests is in environmental pollution, marine and wildlife data engineering. Focus on mastering core data engineering fundamentals first (this repo), then familiarize with spatial-temporal data tools and domain-specific portfolio projects (a different repo)
